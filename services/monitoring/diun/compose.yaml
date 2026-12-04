@@ -40,7 +40,7 @@ networks:
   internal-net:
     name: internal-diun
     driver: bridge
-    internal: true
+    # internal: true # does not work, if enabled diun can not scan registries
     ipam:
       driver: default
       config:
