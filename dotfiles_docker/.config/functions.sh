@@ -129,8 +129,8 @@ function docker-image-repositories-fn() {
   } | column -t -s$'\t'
 }
 function docker-image-rm-dangling-fn {
-    IMGS=$(docker images --filter 'dangling=true' -q --no-trunc)
-    [[ -n ${IMGS} ]] && docker rmi ${IMGS} || echo 'no dangling images.'
+    IMAGES=$(docker images --filter 'dangling=true' -q --no-trunc)
+    [[ -n ${IMAGES} ]] && docker rmi ${IMAGES} || echo 'no dangling images.'
 }
 function docker-inspect-fn { docker inspect "$1"; }
 function docker-ip-fn {

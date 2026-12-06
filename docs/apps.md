@@ -366,7 +366,7 @@ Here is a list of self-hosted apps that I am currently using, that could be inte
 
 - [AdGuardHome](https://adguard.com/en/adguard-home/overview.html) - network-wide ads & trackers blocking DNS server. ([Source Code](https://github.com/AdguardTeam/AdguardHome)) `Go` `TypeScript`
 - [Blocky](https://0xerr0r.github.io/blocky/latest) - fast and lightweight DNS proxy as ad-blocker for local network with many features. ([Source Code](https://github.com/0xERR0R/blocky)) `Go`
-- [Technitium](https://technitium.com/dns) - Technitium DNS server. ([Source Code](https://github.com/TechnitiumSoftware/DnsServer)) `C#`
+- [Technitium](https://technitium.com/dns) - DNS server. ([Source Code](https://github.com/TechnitiumSoftware/DnsServer)) `C#`
 
 ### Finances
 
@@ -554,9 +554,10 @@ Here is a list of self-hosted apps that I am currently using, that could be inte
 - [OpenHaystack](https://owlink.org) - build your own 'AirTags', framework for tracking personal Bluetooth devices via Apple's massive Find My network. ([Source Code](https://github.com/seemoo-lab/openhaystack)) `Swift` `Dart`
 - [OpenSearch](https://opensearch.org/docs/latest/opensearch/index) - distributed and RESTful search and observability suite that brings order to unstructured data at scale. ([Source Code](https://github.com/opensearch-project/OpenSearch)) `Java`
 - [OpenSEO](https://openseo.so) - open source alternative to Semrush and Ahrefs. ([Source Code](https://github.com/every-app/open-seo)) `TypeScript`
+- [Pulse](https://pulserelay.pro) - real-time monitoring dashboard for Proxmox VE, Docker, Kubernetes, TrueNAS and vSphere, with alerts for failed backups, full disks, unhealthy containers and offline nodes. ([Source Code](https://github.com/rcourtman/Pulse)) `Go` `TypeScript`
 - [Signoz](https://signoz.io) - observability platform native to OpenTelemetry with logs, traces and metrics in a single application. ([Source Code](https://github.com/SigNoz/signoz)) `TypeScript` `Go`
 - [Uptime Kuma](https://uptime.kuma.pet) - fancy monitoring tool. ([Source Code](https://github.com/louislam/uptime-kuma)) `JavaScript` `Vue`
-- [velocirator](https://docs.velociraptor.app) - tool for collecting host based state information using The Velociraptor Query Language (VQL) queries. ([Source Code](https://github.com/Velocidex/velociraptor)) `Go`
+- [velociraptor](https://docs.velociraptor.app) - tool for collecting host based state information using The Velociraptor Query Language (VQL) queries. ([Source Code](https://github.com/Velocidex/velociraptor)) `Go`
 
 #### Disk
 
@@ -656,13 +657,14 @@ Here is a list of self-hosted apps that I am currently using, that could be inte
 - [Code Server](https://coder.com) - VS Code in the browser. ([Source Code](https://github.com/coder/code-server)) `TypeScript` `Shell`
 - [Cyber Chef](https://gchq.github.io/CyberChef) - web app for encryption, encoding, compression and data analysis. ([Source Code](https://github.com/gchq/CyberChef)) `JavaScript`
 - [OpenGist](https://opengist.io) - pastebin powered by Git, open-source alternative to Github Gist. ([Source Code](https://github.com/thomiceli/opengist)) `Go` `TypeScript`
+- [Semaphore](https://semaphoreui.com) - modern UI and powerful API for Ansible, Terraform/OpenTofu/Terragrunt, PowerShell and other DevOps tools. ([Source Code](https://github.com/semaphoreui/semaphore)) `Go` `JavaScript` `Vue`
 - [Sentry](https://sentry.io/welcome) - feature-complete and packaged up for low-volume deployments and proofs-of-concept. ([Source Code](https://github.com/getsentry/self-hosted)) `Shell` `Python`
 - [woodpecker](https://woodpecker-ci.org) - simple, yet powerful CI/CD engine with great extensibility. ([Source Code](https://github.com/woodpecker-ci/woodpecker)) `Go`
 
 #### Code
 
 - [Gitea](https://gitea.com) - all-in-one software development service, including Git hosting, code review, team collaboration, package registry and CI/CD. ([Source Code](https://github.com/go-gitea/gitea)) `Go`
-- [PyPI Server](https://hub.docker.com/r/pypiserver/pypiserver) - minimal PyPI server for uploading & downloading packages with pip. Source code [here](https://github.com/pypiserver/pypiserver). `Python`
+- [PyPI Server](https://hub.docker.com/r/pypiserver/pypiserver) - minimal PyPI server for uploading & downloading packages with pip. ([Source Code](https://github.com/pypiserver/pypiserver)) `Python`
 
 #### Deployment
 

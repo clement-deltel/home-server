@@ -9,12 +9,14 @@
     "extensions": {
         "recommendations": [
             // Docker
+            "exiasr.hadolint",
             "ms-azuretools.vscode-containers",
             // DotENV
             "dotenv.dotenv-vscode",
             // Git
             "donjayamanne.git-extension-pack",
             "elagil.pre-commit-helper",
+            "vivaxy.vscode-conventional-commits",
             // General purpose linter
             "fnando.linter",
             // Markdown
@@ -31,10 +33,11 @@
             "editor.defaultFormatter": "ms-azuretools.vscode-containers"
         },
         "[markdown]": {
-            "editor.defaultFormatter": "DavidAnson.vscode-markdownlint",
-            "editor.formatOnSave": true
+            "editor.defaultFormatter": "DavidAnson.vscode-markdownlint"
         },
         // Editor
+        "editor.formatOnPaste": true,
+        "editor.formatOnSave": true,
         "editor.guides.bracketPairs": "active",
         "editor.tabSize": 4,
         "editor.insertSpaces": true,
@@ -104,7 +107,9 @@
             "meili",
             "myanimelist",
             "openconcho",
+            "opengym",
             "openpgp",
+            "openstock",
             "pastebin",
             "pinry",
             "pooler",
@@ -127,6 +132,7 @@
             "sidekiq",
             "slskd",
             "sonarr",
+            "soulseek",
             "steamgrid",
             "steamgriddb",
             "strava",
@@ -139,20 +145,24 @@
             "timetracking",
             "tvshows",
             "umami",
+            "velociraptor",
             "webdav",
             "whois",
             "yamtrack"
         ],
+        // Extension - Conventional Commits
+        "conventionalCommits.gitmoji": true,
+        "conventionalCommits.showNewVersionNotes": false,
         // Extension - Git
         "git.allowForcePush": true,
         "git.autofetch": true,
         "git.autorefresh": true,
+        // "git.branchProtection": [
+        //     "main"
+        // ],
         "git.showPushSuccessNotification": true,
         // Extension - Markdownlint
-        "markdownlint.config": {
-            "MD029": false, // ordered-list-item-prefix
-            "MD059": false // link-text-should-be-descriptive
-        },
+        "markdownlint.configFile": ".markdownlint.yaml",
         // Workbench
     },
     "launch": {
