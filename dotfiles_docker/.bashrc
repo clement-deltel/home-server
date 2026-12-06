@@ -175,3 +175,5 @@ source_if_exists ${SERVER_HOME}/dotfiles_docker/.config/functions.sh
 
 set-services
 local-ip
+
+cd ${SERVER_HOME}
