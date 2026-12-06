@@ -27,6 +27,8 @@
 # Security
 - name: Security good practices
   import_playbook: security/security.yml
+- name: Doppler
+  import_playbook: security/doppler.yml
 - name: Bitwarden CLI
   import_playbook: security/bw.yml
 - name: UFW
@@ -40,12 +42,12 @@
 
 # Tools
 - name: DNS
-  import_playbook: tasks/dns.yml
+  import_playbook: tools/dns.yml
 - name: Dynamic DNS
   when: not local_domain
-  import_playbook: tasks/dyn-dns.yml
+  import_playbook: tools/dyn-dns.yml
 - name: Install NVIDIA Container Toolkit
-  import_playbook: tasks/nvidia.yml
+  import_playbook: tools/nvidia.yml
 
 # Orchestration
 - name: Docker
@@ -53,7 +55,7 @@
 
 # Monitoring
 - name: Telegraf
-  import_playbook: tasks/telegraf.yml
+  import_playbook: monitoring/telegraf.yml
 
 # Infrastructure as Code - IAC
 - name: Terraform
@@ -66,27 +68,3 @@
 # Tasks
 - name: Permissions
   import_playbook: tasks/permissions.yml
-
-
-
-#--- Update
-
-- name: SSH - Update
-  include_tasks:
-    file: tasks/ssh.yml
-  tags: update
-
-- name: APT - Update
-  include_tasks:
-    file: tasks/apt.yml
-  tags: update
-
-- name: Docker - Update
-  include_tasks:
-    file: tasks/docker.yml
-  tags: update
-
-- name: Telegraf - Update
-  include_tasks:
-    file: tasks/telegraf.yml
-  tags: update

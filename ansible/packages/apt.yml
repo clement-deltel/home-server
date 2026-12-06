@@ -26,7 +26,7 @@
     # echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/trusted.gpg.d/pgdg.asc] http://apt.postgresql.org/pub/repos/apt $(lsb\_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list > /dev/null
     - name: PostgreSQL repository
       tags: init
-      ansible.builtin.include_tasks:
+      ansible.builtin.import_tasks:
         file: ../tasks/repository.yml
       vars:
         key_url: https://www.postgresql.org/media/keys/ACCC4CF8.asc
@@ -36,7 +36,7 @@
   # Packages
   - name: Packages
     tags: [init, update]
-    ansible.builtin.include_tasks:
+    ansible.builtin.import_tasks:
       file: ../tasks/packages.yml
     vars:
       package_list: "{{ apt_packages }}"

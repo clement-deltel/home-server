@@ -1,0 +1,12 @@
+- name: Show taps
+  tags: init
+  ansible.builtin.debug:
+    msg: "{{ taps }}"
+
+# brew tap <tap>
+- name: Install taps
+  tags: init
+  community.general.homebrew_tap:
+    name: "{{ taps }}"
+    state: present
+    trust: true

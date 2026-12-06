@@ -34,7 +34,7 @@ apt_packages:
 - bat
 - ripgrep
 # Monitoring
-- htop # resources monitoring
+- htop                       # resources monitoring
 # Network
 - ethtool
 - mtr
@@ -105,7 +105,7 @@ docker_packages:
 - docker-compose-plugin
 docker_formulas:
 - dive
-- goodwithtech/r/dockle
+- dockle
 - grype
 - lazydocker
 - trivy
@@ -158,6 +158,9 @@ homebrew_dependencies:
 - language-pack-en # translation updates for language English
 - locales          # GNU C Library: National Language (locale) data
 homebrew_install_url: https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh
+
+homebrew_taps:
+- goodwithtech/r
 
 homebrew_formulas:
 # Log Analysis
@@ -290,6 +293,16 @@ rdp_uid: 1002
 
 xrdp_packages:
 - xrdp
+
+# ---------------------------------------------------------------------------- #
+#               ------- Version Control System (VCS) ------
+# ---------------------------------------------------------------------------- #
+git_packages:
+- git
+- git-filter-repo
+
+git_formulas:
+- lazygit
 
 # ---------------------------------------------------------------------------- #
 #               ------- Zoxide ------
