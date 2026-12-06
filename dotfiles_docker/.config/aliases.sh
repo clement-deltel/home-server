@@ -28,13 +28,15 @@ alias cp='cp -i'
 alias dus='du -sh * | sort -h'
 
 # env
-alias env='clear && env | sort'
+alias env='env | sort'
+alias envc='clear && env | sort'
 
 # grep
 alias grep='grep --color=auto'
 
 # history
-alias h='clear && history | tail -50'
+alias his='clear && history | tail -50'
+# 10 most used commands
 alias muc='history | awk "{print $2}" | sort | uniq -c | sort -nr | head -10'
 
 # lsof - list open ports
@@ -59,6 +61,11 @@ alias bat='batcat'
 alias cat='batcat --paging=never'
 
 alias release='cat /etc/*-release'
+
+# ---------------------------------------------------------------------------- #
+#               ------- dua --------
+# ---------------------------------------------------------------------------- #
+alias dua='dua interactive'
 
 # ---------------------------------------------------------------------------- #
 #               ------- ls --------
@@ -101,6 +108,11 @@ alias root='sudo su -'
 alias doc='sudo su - docker'
 
 # ---------------------------------------------------------------------------- #
+#               ------- Ansible --------
+# ---------------------------------------------------------------------------- #
+alias af='ansible localhost -m ansible.builtin.setup'
+
+# ---------------------------------------------------------------------------- #
 #               ------- Bitwarden CLI ------
 # ---------------------------------------------------------------------------- #
 alias bwl='bw lock'
@@ -124,6 +136,7 @@ alias dimr=docker-image-repositories-fn
 alias dimd=docker-image-dupes-fn
 alias dip=docker-ip-fn
 alias dirmd=docker-image-rm-dangling-fn
+alias dit='echo -e "FROM alpine\nCOPY . /context\nRUN find /context -type f" | docker build --progress=plain --no-cache -f - .'
 alias dl=docker-logs-fn
 alias dnames=docker-names-fn
 alias dnrm=docker-network-rm-fn
@@ -137,6 +150,7 @@ alias dsr=docker-stop-rm-fn
 alias dvrm=docker-volume-rm-fn
 alias dvrmd=docker-volume-rm-dangling-fn
 
+# Bash specific aliases
 alias dirm=docker-image-rm-fn
 alias dni=docker-network-inspect-fn
 alias dnls='docker network ls'
@@ -175,6 +189,10 @@ alias dcu='doppler run -- docker compose up -d'
 # ---------------------------------------------------------------------------- #
 alias dp='doppler'
 alias dpc='doppler configure'
+alias dpca='doppler configure --all'
+alias dpcs='doppler configs'
+alias dpd='doppler me && doppler environments && doppler configs && doppler configure --all'
+alias dpe='doppler environments'
 alias dpgt='doppler configure get token --plain'
 alias dpl="doppler login --scope $(pwd)"
 alias dpm='doppler me'
@@ -190,6 +208,11 @@ alias dply="doppler secrets download --config ansible --format yaml --name-trans
 #               ------- env ------
 # ---------------------------------------------------------------------------- #
 catenv='cat .env 2>/dev/null || cat config/.env 2>/dev/null'
+
+# ---------------------------------------------------------------------------- #
+#               ------- Homebrew ------
+# ---------------------------------------------------------------------------- #
+alias bup='brew upgrade --yes'
 
 # ---------------------------------------------------------------------------- #
 #               ------- ntfy ------

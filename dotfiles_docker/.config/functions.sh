@@ -38,6 +38,19 @@ function sep { find . -name '*.csv' -exec sed -i 's/;/,/g' {} \;; }
 # Tail with continuous monitoring of a given file with syntax highlighting
 function tailc { tail -f "$1" | batcat -l log --paging=never; }
 
+# Update all packages
+function up {
+  sudo apt update --yes && sudo apt upgrade --yes
+  brew upgrade --yes
+}
+
+# Clean up
+function cl {
+  sudo apt autoremove --yes
+  sudo apt clean --yes
+  brew cleanup
+}
+
 # Online cheatsheet
 function cheatsheet { curl cheat.sh/"$1"; }
 
@@ -124,7 +137,7 @@ function docker-ip-fn {
   echo 'IP addresses of all named running containers'
   for DOC in $(docker-names-fn)
   do
-    IP=$(docker inspect --format='{{ "{{" }}range .NetworkSettings.Networks{{ "}}" }}{{ "{{" }}.IPAddress{{ "}}" }} {{ "{{" }}end{{ "}}" }}' "$DOC")
+    IP=$(docker inspect --format='{{range.NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$DOC")
     OUT+=$DOC'\t'$IP'\n'
   done
   echo -e "$OUT" | column -t
