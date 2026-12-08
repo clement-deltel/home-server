@@ -25,7 +25,7 @@ services:
       - "traefik.http.routers.homer.middlewares=authentik@file"
       - "traefik.http.routers.homer.service=homer"
       # Middlewares
-      - "traefik.http.middlewares.homer-cors.headers.accessControlAllowHeaders=Authorization,Content-Type"
+      - "traefik.http.middlewares.homer-cors.headers.accessControlAllowHeaders=Authorization,Content-Type,X-API-Key"
       - "traefik.http.middlewares.homer-cors.headers.accessControlAllowMethods=GET"
       - "traefik.http.middlewares.homer-cors.headers.accessControlAllowOriginList=https://${HOMER_HOST}"
       - "traefik.http.middlewares.homer-cors.headers.accessControlMaxAge=100"
