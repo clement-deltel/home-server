@@ -29,7 +29,7 @@ services:
       - "traefik.http.routers.traefik.tls=true"
       - "traefik.http.routers.traefik.tls.certresolver=letsencrypt"
       - "traefik.http.routers.traefik.tls.domains[0].main=${TRAEFIK_HOST}"
-      - "traefik.http.routers.traefik.middlewares=auth"
+      - "traefik.http.routers.traefik.middlewares=auth,homer-cors@docker"
       - "traefik.http.routers.traefik.service=api@internal"
       # Middlewares
       - "traefik.http.middlewares.auth.basicauth.usersfile=/opt/dashboard/users.txt"

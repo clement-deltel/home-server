@@ -24,6 +24,12 @@ services:
       - "traefik.http.routers.homer.tls.domains[0].main=${HOMER_HOST}"
       - "traefik.http.routers.homer.middlewares=authentik@file"
       - "traefik.http.routers.homer.service=homer"
+      # Middlewares
+      - "traefik.http.middlewares.homer-cors.headers.accessControlAllowHeaders=Authorization,Content-Type"
+      - "traefik.http.middlewares.homer-cors.headers.accessControlAllowMethods=GET"
+      - "traefik.http.middlewares.homer-cors.headers.accessControlAllowOriginList=https://${HOMER_HOST}"
+      - "traefik.http.middlewares.homer-cors.headers.accessControlMaxAge=100"
+      - "traefik.http.middlewares.homer-cors.headers.addVaryHeader=true"
       # Services
       - "traefik.http.services.homer.loadbalancer.server.port=8080"
       # Dozzle

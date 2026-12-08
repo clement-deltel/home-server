@@ -126,14 +126,8 @@ services:
       - "traefik.http.routers.immich.tls=true"
       - "traefik.http.routers.immich.tls.certresolver=letsencrypt"
       - "traefik.http.routers.immich.tls.domains[0].main=${IMMICH_HOST}"
-      - "traefik.http.routers.immich.middlewares=immich-cors"
+      - "traefik.http.routers.immich.middlewares=homer-cors@docker"
       - "traefik.http.routers.immich.service=immich"
-      # Middlewares
-      - "traefik.http.middlewares.immich-cors.headers.accessControlAllowHeaders=*"
-      - "traefik.http.middlewares.immich-cors.headers.accessControlAllowMethods=GET"
-      - "traefik.http.middlewares.immich-cors.headers.accessControlAllowOriginList=https://${HOMER_HOST}"
-      - "traefik.http.middlewares.immich-cors.headers.accessControlMaxAge=100"
-      - "traefik.http.middlewares.immich-cors.headers.addVaryHeader=true"
       # Services
       - "traefik.http.services.immich.loadbalancer.server.port=2283"
       # Dozzle

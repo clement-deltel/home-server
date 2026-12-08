@@ -20,6 +20,7 @@ services:
       - "traefik.http.routers.home-assistant.tls=true"
       - "traefik.http.routers.home-assistant.tls.certresolver=letsencrypt"
       - "traefik.http.routers.home-assistant.tls.domains[0].main=${HOME_ASSISTANT_HOST}"
+      - "traefik.http.routers.home-assistant.middlewares=homer-cors@docker"
       - "traefik.http.routers.home-assistant.service=home-assistant"
       # Services
       - "traefik.http.services.home-assistant.loadbalancer.server.port=8123"

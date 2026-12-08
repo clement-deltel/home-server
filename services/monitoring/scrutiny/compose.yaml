@@ -35,17 +35,10 @@ services:
       - "traefik.http.routers.scrutiny-homer.tls=true"
       - "traefik.http.routers.scrutiny-homer.tls.certresolver=letsencrypt"
       - "traefik.http.routers.scrutiny-homer.tls.domains[0].main=${SCRUTINY_HOST}"
-      - "traefik.http.routers.scrutiny-homer.middlewares=scrutiny-cors"
+      - "traefik.http.routers.scrutiny-homer.middlewares=homer-cors@docker"
       - "traefik.http.routers.scrutiny-homer.service=scrutiny"
       # Middlewares
-      ## Auth
       - "traefik.http.middlewares.scrutiny.basicauth.users=${SCRUTINY_USER}:${SCRUTINY_PASSWORD}"
-      ## CORS
-      - "traefik.http.middlewares.scrutiny-cors.headers.accessControlAllowHeaders=Content-Type,Authorization"
-      - "traefik.http.middlewares.scrutiny-cors.headers.accessControlAllowMethods=GET,OPTIONS"
-      - "traefik.http.middlewares.scrutiny-cors.headers.accessControlAllowOriginList=https://${HOMER_HOST}"
-      - "traefik.http.middlewares.scrutiny-cors.headers.accessControlMaxAge=100"
-      - "traefik.http.middlewares.scrutiny-cors.headers.addVaryHeader=true"
       # Services
       - "traefik.http.services.scrutiny.loadbalancer.server.port=8080"
       # Dozzle

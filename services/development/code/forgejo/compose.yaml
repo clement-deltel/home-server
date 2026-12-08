@@ -107,18 +107,12 @@ services:
       - "traefik.http.routers.forgejo.tls=true"
       - "traefik.http.routers.forgejo.tls.certresolver=letsencrypt"
       - "traefik.http.routers.forgejo.tls.domains[0].main=${FORGEJO_HOST}"
-      - "traefik.http.routers.forgejo.middlewares=forgejo-cors"
+      - "traefik.http.routers.forgejo.middlewares=homer-cors@docker"
       - "traefik.http.routers.forgejo.service=forgejo"
       #- TCP
       - "traefik.tcp.routers.forgejo-ssh.entrypoints=ssh"
       - "traefik.tcp.routers.forgejo-ssh.rule=HostSNI(`*`)"
       - "traefik.tcp.routers.forgejo-ssh.service=forgejo-ssh"
-      # Middlewares
-      - "traefik.http.middlewares.forgejo-cors.headers.accessControlAllowHeaders=*"
-      - "traefik.http.middlewares.forgejo-cors.headers.accessControlAllowMethods=GET"
-      - "traefik.http.middlewares.forgejo-cors.headers.accessControlAllowOriginList=https://${HOMER_HOST}"
-      - "traefik.http.middlewares.forgejo-cors.headers.accessControlMaxAge=100"
-      - "traefik.http.middlewares.forgejo-cors.headers.addVaryHeader=true"
       # Services
       - "traefik.http.services.forgejo.loadbalancer.server.port=3000"
       - "traefik.tcp.services.forgejo-ssh.loadbalancer.server.port=22"
