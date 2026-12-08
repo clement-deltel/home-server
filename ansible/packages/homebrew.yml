@@ -25,6 +25,7 @@
       ansible.builtin.import_tasks:
         file: ../tasks/script.yml
       vars:
+        root: true
         url: "{{ homebrew_install_url }}"
         cmd: /bin/bash -c /tmp/install.sh
 
