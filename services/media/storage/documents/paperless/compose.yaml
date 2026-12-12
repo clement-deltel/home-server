@@ -14,8 +14,7 @@ services:
           cpus: ${DEFAULT_CPU_LIMIT}
           memory: ${DEFAULT_MEM_LIMIT}
           pids: ${DEFAULT_PID_LIMIT}
-    environment:
-      - VALKEY_EXTRA_FLAGS=--maxmemory-policy noeviction --requirepass ${PAPERLESS_CACHE_PASSWORD}
+    env_file: config/.env.cache
     healthcheck:
       test: ["CMD", "valkey-cli", "--raw", "INCR", "PING"]
       interval: 60s
@@ -98,7 +97,7 @@ services:
         max-file: 2
         max-size: 2m
     networks:
-      internal-net:
+      document-processing-net:
         ipv4_address: ${PAPERLESS_GOTENBERG_IP}
     restart: unless-stopped
     stop_grace_period: 30s
@@ -113,7 +112,7 @@ services:
         max-file: 2
         max-size: 2m
     networks:
-      internal-net:
+      document-processing-net:
         ipv4_address: ${PAPERLESS_TIKA_IP}
     restart: unless-stopped
     stop_grace_period: 30s
@@ -161,6 +160,8 @@ services:
     networks:
       internal-net:
         ipv4_address: ${PAPERLESS_INTERNAL_IP}
+      document-processing-net:
+        ipv4_address: ${PAPERLESS_DP_IP}
       proxy-net:
         ipv4_address: ${PAPERLESS_IP}
     ports:
@@ -171,7 +172,7 @@ services:
       - /opt/persistence/paperless/consume:/usr/src/paperless/consume
       - /opt/persistence/paperless/data:/usr/src/paperless/data
       - /opt/persistence/paperless/export:/usr/src/paperless/export
-      - /opt/persistence/paperless/media:/usr/src/paperless/media
+      - /opt/private/documents:/usr/src/paperless/media
 
 networks:
   internal-net:
@@ -183,6 +184,15 @@ networks:
       config:
         - subnet: ${PAPERLESS_NET}
           gateway: ${PAPERLESS_GATEWAY}
+  document-processing-net:
+    name: internal-paperless-dp
+    driver: bridge
+    internal: true
+    ipam:
+      driver: default
+      config:
+        - subnet: ${PAPERLESS_DP_NET}
+          gateway: ${PAPERLESS_DP_GATEWAY}
   proxy-net:
     external: true
     name: traefik-net

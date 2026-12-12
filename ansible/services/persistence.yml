@@ -259,7 +259,6 @@
       - /opt/persistence/paperless/consume
       - /opt/persistence/paperless/data
       - /opt/persistence/paperless/export
-      - /opt/persistence/paperless/media
       # Photoprism
       - /mnt/ssd/databases/photoprism
       - /opt/persistence/photoprism
@@ -372,13 +371,34 @@
       - /opt/backup
       - /opt/backup/databases
       - /opt/backup/files
-      # Shared - Media
-      - /opt/media
-      - /opt/media/downloads
-      - /opt/media/downloads/music
-      - /opt/media/movies
-      - /opt/media/music
-      - /opt/media/tvshows
+      # Shared - Private
+      - /opt/private
+      - /opt/private/documents
+      - /opt/private/media
+      # Shared - Public - Downloads
+      - /opt/public/downloads
+      - /opt/public/downloads/qbittorrent
+      - /opt/public/downloads/qbittorrent/complete
+      - /opt/public/downloads/qbittorrent/incomplete
+      - /opt/public/downloads/qbittorrent/torrent-files-complete
+      - /opt/public/downloads/qbittorrent/torrent-files-incomplete
+      - /opt/public/downloads/qbittorrent/watch
+      - /opt/public/downloads/slskd
+      - /opt/public/downloads/slskd/complete
+      - /opt/public/downloads/slskd/incomplete
+      # Shared - Public - Media
+      - /opt/public/media
+      - /opt/public/media/books
+      - /opt/public/media/movies
+      - /opt/public/media/music
+      - /opt/public/media/music/artists
+      - /opt/public/media/music/playlists
+      - /opt/public/media/music/singles
+      - /opt/public/media/music/soundtracks
+      - /opt/public/media/music/soundtracks/animes
+      - /opt/public/media/music/soundtracks/games
+      - /opt/public/media/music/soundtracks/movies
+      - /opt/public/media/tvshows
   vars_files:
     - ../vars/main.yml
 
