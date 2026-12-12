@@ -216,6 +216,8 @@
       - /opt/persistence/memos
       # Minecraft
       - /opt/persistence/minecraft
+      # Moonlight Web
+      - /opt/persistence/moonlight-web
       # n8n
       - /mnt/ssd/databases/n8n
       - /opt/persistence/n8n

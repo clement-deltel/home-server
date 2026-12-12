@@ -1,0 +1,103 @@
+# https://github.com/MrCreativ3001/moonlight-web-stream
+services:
+  turn:
+    cap_drop:
+      - ALL
+    command: >
+      --log-file=stdout --external-ip=$(detect-external-ip) --realm=myrealm  --lt-cred-mech --user=${TURN_USERNAME}:${TURN_CREDENTIAL} --verbose --min-port=55000 --max-port=55100
+    container_name: moonlight-web-turn
+    deploy:
+      resources:
+        limits:
+          cpus: ${DEFAULT_CPU_LIMIT}
+          memory: ${DEFAULT_MEM_LIMIT}
+          pids: ${DEFAULT_PID_LIMIT}
+    hostname: moonlight-web-turn
+    image: ${COTURN_IMAGE}
+    logging:
+      driver: json-file
+      options:
+        max-file: 2
+        max-size: 2m
+    memswap_limit: ${DEFAULT_CACHE_MEM_LIMIT}
+    networks:
+      internal-net:
+        ipv4_address: ${MOONLIGHT_WEB_COTURN_IP}
+    ports:
+      - 3478:3478/udp
+      - 3478:3478/tcp
+      - 5349:5349/tcp
+      - 443:5349/tcp # allow TURN-TLS over HTTPS port
+      - 55000-55100:55000-55100/udp
+      - 55000-55100:55000-55100/tcp
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 30s
+
+  moonlight-web:
+    cap_drop:
+      - ALL
+    container_name: moonlight-web
+    depends_on:
+      turn:
+        condition: service_started
+    deploy:
+      resources:
+        limits:
+          cpus: ${DEFAULT_CPU_LIMIT}
+          memory: 16g
+          pids: ${DEFAULT_PID_LIMIT}
+    dns:
+      - ${LOCAL_IP}
+      - ${PUBLIC_FALLBACK_DNS_SERVER}
+    env_file: config/.env
+    hostname: moonlight-web
+    image: ${MOONLIGHT_WEB_IMAGE}
+    labels:
+      - "traefik.enable=true"
+      # Routers
+      - "traefik.http.routers.moonlight-web.entrypoints=web-external,websecure-external"
+      - "traefik.http.routers.moonlight-web.rule=Host(`${MOONLIGHT_WEB_HOST}`)"
+      - "traefik.http.routers.moonlight-web.tls=true"
+      - "traefik.http.routers.moonlight-web.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.moonlight-web.tls.domains[0].main=${MOONLIGHT_WEB_HOST}"
+      - "traefik.http.routers.moonlight-web.service=moonlight-web"
+      # Services
+      - "traefik.http.services.moonlight-web.loadbalancer.server.port=8080"
+      # Dozzle
+      - "dev.dozzle.url=https://${MOONLIGHT_WEB_HOST}"
+    logging:
+      driver: json-file
+      options:
+        max-file: 5
+        max-size: 10m
+    memswap_limit: 16g
+    networks:
+      internal-net:
+        ipv4_address: ${MOONLIGHT_WEB_INTERNAL_IP}
+      proxy-net:
+        ipv4_address: ${MOONLIGHT_WEB_IP}
+    ports:
+      - 8080
+      - 40000-40100:40000-40100/udp
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 30s
+    volumes:
+      - /opt/persistence/moonlight-web:/moonlight-web/server
+
+networks:
+  internal-net:
+    name: internal-moonlight-web
+    driver: bridge
+    internal: true
+    ipam:
+      driver: default
+      config:
+        - subnet: ${MOONLIGHT_WEB_NET}
+          gateway: ${MOONLIGHT_WEB_GATEWAY}
+  proxy-net:
+    external: true
+    name: traefik-net

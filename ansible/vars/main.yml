@@ -233,6 +233,7 @@ litellm_enable: true
 mathesar_enable: true
 mealie_enable: true
 minecraft_enable: true
+moonlight_web_enable: true
 n8n_enable: true
 navidrome_enable: true
 ntfy_enable: true

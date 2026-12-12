@@ -316,6 +316,7 @@ Here is a list of self-hosted apps that I am currently using, that could be inte
 ### Games
 
 - [Minecraft Server](https://docker-minecraft-server.readthedocs.io/en/latest) - Minecraft Server for Java Edition that automatically downloads selected version at startup. Deployed on `<ip-address>:25565`. ([Source Code](https://github.com/itzg/docker-minecraft-server)) `Shell`
+- [Moonlight Web Stream](https://github.com/MrCreativ3001/moonlight-web-stream) - web server which allows to stream games with sunshine into a web browser. ([Source Code](https://github.com/MrCreativ3001/moonlight-web-stream)) `TypeScript` `Rust`
 - [Romm](https://romm.app) - beautiful, powerful, self-hosted rom manager and player. ([Source Code](https://github.com/rommapp/romm)) `Python` `Vue`
 
 ## Enhancements
@@ -397,7 +398,7 @@ Here is a list of self-hosted apps that I am currently using, that could be inte
 - [Paper](https://papermc.io/software/paper) - high performance Minecraft server that aims to fix gameplay and mechanics inconsistencies. ([Source Code](https://github.com/PaperMC/Paper)) `Java`
 - [Pumpkin](https://pumpkinmc.org) - empowering everyone to host fast and efficient Minecraft servers. ([Source Code](https://github.com/Pumpkin-MC/Pumpkin)) `Rust`
 - [Satisfactory](https://hub.docker.com/r/wolveix/satisfactory-server) - containerized version of the Satisfactory dedicated server. ([Source Code](https://github.com/wolveix/satisfactory-server)) `Shell` `Go`
-- [Sunshine](https://app.lizardbyte.dev/Sunshine/?lng=en) - game stream host for Moonlight. ([Source Code](https://github.com/LizardByte/Sunshine)) `C++`
+- [Sunshine](https://app.lizardbyte.dev/Sunshine) - game stream host for Moonlight. ([Source Code](https://github.com/LizardByte/Sunshine)) `C++`
 - [Valheim](https://github.com/Nimdy/Dedicated_Valheim_Server_Script) - Valheim server manager. ([Source Code](https://github.com/Nimdy/Dedicated_Valheim_Server_Script)) `Shell`
 - [Wolf](https://games-on-whales.github.io/wolf/stable) - stream virtual desktops and games running in Docker. ([Source Code](https://github.com/games-on-whales/wolf)) `C++`
 
