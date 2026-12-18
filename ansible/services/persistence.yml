@@ -148,6 +148,7 @@
       - /mnt/ssd/cache/immich
       - /mnt/ssd/databases/immich
       - /opt/persistence/immich
+      - /opt/persistence/immich/cache
       - /opt/persistence/immich/model-cache
       - /opt/persistence/immich/upload
       # Jellyfin

@@ -50,6 +50,8 @@ services:
           memory: 1g
           pids: 500
     env_file: config/.env.db
+    healthcheck:
+      disable: false
     hostname: immich-db
     image: ${IMMICH_DB_IMAGE}
     logging:
@@ -148,7 +150,8 @@ services:
     restart: unless-stopped
     stop_grace_period: 30s
     volumes:
-      - /opt/persistence/immich/upload:/usr/src/app/upload
+      - /opt/persistence/immich/upload:/data
+      - /opt/persistence/immich/cache:/cache
       - /etc/localtime:/etc/localtime:ro
 
 networks:
