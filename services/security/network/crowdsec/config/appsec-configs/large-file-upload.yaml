@@ -1,0 +1,9 @@
+name: custom/large-file-upload
+# pre_eval:
+#   - filter: req.Host == "${IMMICH_HOST}" && req.Method == "POST" && req.URL.Path == "/api/assets"
+#     apply:
+#       - DisableBodyInspection()
+on_load:
+  - apply:
+    - SetMaxBodySize(10485760) # inspect up to 10 MiB
+    - SetBodySizeExceededAction("partial")

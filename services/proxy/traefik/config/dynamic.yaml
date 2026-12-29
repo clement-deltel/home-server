@@ -53,7 +53,7 @@ http:
       plugin:
         crowdsec-bouncer-traefik-plugin:
           enabled: true
-          crowdsecAppsecBodyLimit: 1073741824 # 1 GiB
+          crowdsecAppsecBodyLimit: 10485760 # 10 MiB
           crowdsecAppsecEnabled: true # <--- here you can enable appsec waf
           crowdsecAppsecFailureBlock: true
           crowdsecAppsecHost: crowdsec:7422

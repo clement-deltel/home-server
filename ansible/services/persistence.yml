@@ -42,6 +42,7 @@
       - /opt/persistence/crowdsec/data
       - /opt/persistence/crowdsec/etc
       - /opt/persistence/crowdsec/etc/acquis.d
+      - /opt/persistence/crowdsec/etc/appsec-configs
       # CrowdSec WebUI
       - /opt/persistence/crowdsec-webui
       # Beets
@@ -444,11 +445,15 @@
         group: ubuntu
         mode: 0644
       loop:
-        - { src: "{{ server_home }}/services/security/network/crowdsec/config/appsec.yaml", dst: "/opt/persistence/crowdsec/etc/acquis.d/appsec.yaml" }
-        - { src: "{{ server_home }}/services/security/network/crowdsec/config/home-assistant.yaml", dst: "/opt/persistence/crowdsec/etc/acquis.d/home-assistant.yaml" }
-        - { src: "{{ server_home }}/services/security/network/crowdsec/config/sshd.yaml", dst: "/opt/persistence/crowdsec/etc/acquis.d/sshd.yaml" }
-        - { src: "{{ server_home }}/services/security/network/crowdsec/config/traefik.yaml", dst: "/opt/persistence/crowdsec/etc/acquis.d/traefik.yaml" }
-        - { src: "{{ server_home }}/services/security/network/crowdsec/config/vaultwarden.yaml", dst: "/opt/persistence/crowdsec/etc/acquis.d/vaultwarden.yaml" }
+        # Acquis
+        - { src: "{{ server_home }}/services/security/network/crowdsec/config/acquis/appsec.yaml", dst: "/opt/persistence/crowdsec/etc/acquis.d/appsec.yaml" }
+        - { src: "{{ server_home }}/services/security/network/crowdsec/config/acquis/authentik.yaml", dst: "/opt/persistence/crowdsec/etc/acquis.d/authentik.yaml" }
+        - { src: "{{ server_home }}/services/security/network/crowdsec/config/acquis/home-assistant.yaml", dst: "/opt/persistence/crowdsec/etc/acquis.d/home-assistant.yaml" }
+        - { src: "{{ server_home }}/services/security/network/crowdsec/config/acquis/sshd.yaml", dst: "/opt/persistence/crowdsec/etc/acquis.d/sshd.yaml" }
+        - { src: "{{ server_home }}/services/security/network/crowdsec/config/acquis/traefik.yaml", dst: "/opt/persistence/crowdsec/etc/acquis.d/traefik.yaml" }
+        - { src: "{{ server_home }}/services/security/network/crowdsec/config/acquis/vaultwarden.yaml", dst: "/opt/persistence/crowdsec/etc/acquis.d/vaultwarden.yaml" }
+        # Appsec Configs
+        - { src: "{{ server_home }}/services/security/network/crowdsec/config/appsec-configs/large-file-upload.yaml", dst: "/opt/persistence/crowdsec/etc/appsec-configs/large-file-upload.yaml" }
 
     #--- Diun
     - name: Copy Diun file input
