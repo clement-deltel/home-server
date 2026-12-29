@@ -48,8 +48,8 @@ services:
     restart: unless-stopped
     stop_grace_period: 30s
     volumes:
-      - /opt/media/movies:/data/movies
-      - /opt/media/tvshows:/data/tvshows
+      - /opt/public/media/movies:/data/movies
+      - /opt/public/media/tvshows:/data/tvshows
       - /opt/persistence/jellyfin:/config
 
 networks:

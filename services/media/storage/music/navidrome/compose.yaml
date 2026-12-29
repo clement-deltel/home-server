@@ -43,7 +43,7 @@ services:
     volumes:
       - /opt/persistence/navidrome/backup:/backup
       - /opt/persistence/navidrome/data:/data
-      - /opt/media/music/:/music:ro
+      - /opt/public/media/music:/music:ro
 
 networks:
   proxy-net:

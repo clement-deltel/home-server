@@ -47,7 +47,7 @@ services:
     user: ${USER_UID}:${USER_GID}
     volumes:
       - /opt/persistence/bazarr:/config
-      - /opt/media:/media
+      - /opt/public/media:/media
 
 networks:
   rr-net:

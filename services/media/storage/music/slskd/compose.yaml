@@ -48,7 +48,7 @@ services:
     user: ${USER_UID}:${USER_GID}
     volumes:
       - /opt/persistence/slskd:/app
-      - /opt/media/music:/music
+      - /opt/public/media/music:/music
 
 networks:
   rr-net:

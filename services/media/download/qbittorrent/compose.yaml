@@ -32,4 +32,4 @@ services:
     stop_grace_period: 30s
     volumes:
       - /opt/persistence/qbittorrent:/config
-      - /opt/media/downloads:/downloads
+      - /opt/public/downloads/qbittorrent:/downloads
